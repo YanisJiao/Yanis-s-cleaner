@@ -1,0 +1,31 @@
+name: CI - Windows Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-windows:
+    name: Python Unit Tests & Compile Check
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Syntax check all Python modules
+        shell: pwsh
+        run: |
+          python -m py_compile cleaner_models.py cleaner_classifier.py cleaner_reviewer.py cleaner_executor.py cleaner_safety.py cleaner_sqlite_vacuum.py cleaner_special_audit.py cleaner_app_profiles.py windows_disk_cleanup.py cleaner_cli.py gui_cleaner.py build_launcher.py test_cleaner.py
+
+      - name: Run unit tests
+        shell: pwsh
+        run: |
+          python -m unittest test_cleaner.py -v

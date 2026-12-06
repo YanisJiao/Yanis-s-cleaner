@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local compiled launcher & packaging outputs
+*.exe
+*.spec
+Output/
+
+# Local SQLite databases, audit manifests & runtime exports
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+audit/
+sqlite_backups/
+stage1.json
+stage2.json
+candidates.json
+reviewed.json
+app_candidates.json
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

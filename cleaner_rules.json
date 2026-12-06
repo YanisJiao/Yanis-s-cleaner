@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "description": "Yanis's Cleaner 四级文件安全分类规则表（遵循安全默认原则：未知文件一律保护）",
+  "cooldown_hours": 24,
+  "large_file_review_mb": 100,
+  "old_installer_days": 30,
+  "l0_protected_path_prefixes": [
+    "c:\\windows\\system32",
+    "c:\\windows\\syswow64",
+    "c:\\windows\\winsxs",
+    "c:\\windows\\boot",
+    "c:\\windows\\servicing",
+    "c:\\windows\\inf",
+    "c:\\windows\\drivers",
+    "c:\\windows\\fonts",
+    "c:\\windows\\assembly",
+    "c:\\windows\\microsoft.net",
+    "c:\\program files",
+    "c:\\program files (x86)",
+    "c:\\programdata\\microsoft\\windows defender",
+    "c:\\programdata\\microsoft\\crypto",
+    "c:\\programdata\\kaspersky lab",
+    "c:\\programdata\\malwarebytes",
+    "c:\\programdata\\avast software",
+    "c:\\programdata\\huorong",
+    "c:\\recovery",
+    "c:\\boot",
+    "c:\\efi",
+    "c:\\system volume information"
+  ],
+  "l0_protected_exact_filenames": [
+    "pagefile.sys",
+    "hiberfil.sys",
+    "swapfile.sys",
+    "bootmgr",
+    "bootnxt",
+    "ntldr",
+    "ntuser.dat",
+    "usrclass.dat",
+    "sam",
+    "security",
+    "software",
+    "system",
+    "bookmarks",
+    "bookmarks.bak",
+    "login data",
+    "login data for account",
+    "cookies",
+    "web data",
+    "history",
+    "places.sqlite",
+    "key4.db",
+    "logins.json"
+  ],
+  "l0_protected_extensions": [
+    ".sys",
+    ".drv",
+    ".efi",
+    ".mui",
+    ".cat",
+    ".pem",
+    ".key",
+    ".pfx",
+    ".p12",
+    ".ppk",
+    ".jks",
+    ".keystore",
+    ".kdbx",
+    ".kdb",
+    ".ovpn",
+    ".gpg",
+    ".asc",
+    ".wallet",
+    ".vmdk",
+    ".vdi",
+    ".vhdx",
+    ".vhd",
+    ".vmx",
+    ".qcow2"
+  ],
+  "l0_protected_dir_names": [
+    ".ssh",
+    ".gnupg",
+    ".aws",
+    ".kube",
+    "system volume information",
+    "quickfilesearcher",
+    "yaniscleaner",
+    "everything"
+  ],
+  "l0_protected_filename_patterns": [
+    ".env",
+    ".env.*",
+    "id_rsa",
+    "id_ed25519",
+    "id_ecdsa",
+    "known_hosts",
+    "authorized_keys"
+  ],
+  "l1_important_dir_names": [
+    "desktop",
+    "documents",
+    "pictures",
+    "videos",
+    "music",
+    "onedrive",
+    "studyfiles",
+    "projects",
+    "workspace",
+    "repos",
+    "source",
+    "notes",
+    "obsidian"
+  ],
+  "l1_important_extensions": [
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
+    ".pdf",
+    ".md",
+    ".markdown",
+    ".txt",
+    ".rtf",
+    ".odt",
+    ".ods",
+    ".csv",
+    ".tex",
+    ".xmind",
+    ".one",
+    ".py",
+    ".pyw",
+    ".c",
+    ".h",
+    ".cpp",
+    ".hpp",
+    ".cc",
+    ".cs",
+    ".java",
+    ".kt",
+    ".go",
+    ".rs",
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".vue",
+    ".svelte",
+    ".html",
+    ".css",
+    ".scss",
+    ".sql",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".xml",
+    ".ini",
+    ".cfg",
+    ".sh",
+    ".ps1",
+    ".bat",
+    ".psd",
+    ".ai",
+    ".fig",
+    ".sketch",
+    ".prproj",
+    ".aep",
+    ".blend",
+    ".dwg",
+    ".dxf",
+    ".raw",
+    ".cr2",
+    ".cr3",
+    ".nef",
+    ".arw",
+    ".dng",
+    ".heic",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".mp4",
+    ".mov",
+    ".mkv",
+    ".flac",
+    ".wav",
+    ".sqlite",
+    ".sqlite3",
+    ".db",
+    ".accdb",
+    ".mdb",
+    ".mdf"
+  ],
+  "project_marker_names": [
+    ".git",
+    ".svn",
+    ".hg",
+    "package.json",
+    "pyproject.toml",
+    "requirements.txt",
+    "cargo.toml",
+    "go.mod",
+    "pom.xml",
+    "build.gradle",
+    "cmakelists.txt",
+    ".obsidian"
+  ],
+  "l3_safe_junk_rules": [
+    {
+      "id": "win_user_temp",
+      "label": "用户临时文件",
+      "path_contains": [
+        "\\appdata\\local\\temp\\"
+      ]
+    },
+    {
+      "id": "win_system_temp",
+      "label": "系统临时目录",
+      "path_prefixes": [
+        "c:\\windows\\temp"
+      ]
+    },
+    {
+      "id": "win_update_download",
+      "label": "Windows 更新下载缓存",
+      "path_prefixes": [
+        "c:\\windows\\softwaredistribution\\download"
+      ]
+    },
+    {
+      "id": "win_crash_dumps",
+      "label": "程序崩溃转储与错误报告 (WER)",
+      "path_contains": [
+        "\\appdata\\local\\crashdumps\\",
+        "\\windows\\minidump\\",
+        "\\microsoft\\windows\\wer\\reportarchive\\",
+        "\\microsoft\\windows\\wer\\reportqueue\\",
+        "\\crashpad\\reports\\"
+      ]
+    },
+    {
+      "id": "gpu_shader_cache",
+      "label": "Direct3D / GPU 着色器缓存",
+      "path_contains": [
+        "\\appdata\\local\\d3dscache\\",
+        "\\appdata\\local\\nvidia\\dxcache\\",
+        "\\appdata\\local\\nvidia\\glcache\\",
+        "\\appdata\\locallow\\nvidia\\perdriverversion\\dxcache\\",
+        "\\appdata\\local\\amd\\dxcache\\",
+        "\\appdata\\local\\intel\\shadercache\\"
+      ]
+    },
+    {
+      "id": "win_cryptnet_cache",
+      "label": "Windows 证书网络缓存 (CryptnetUrlCache)",
+      "path_contains": [
+        "\\microsoft\\cryptneturlcache\\"
+      ]
+    },
+    {
+      "id": "win_explorer_thumb_icon_cache",
+      "label": "Windows 资源管理器缩略图/图标缓存",
+      "path_contains": [
+        "\\appdata\\local\\microsoft\\windows\\explorer\\"
+      ],
+      "filename_patterns": [
+        "thumbcache_*.db",
+        "iconcache_*.db"
+      ]
+    },
+    {
+      "id": "browser_cache",
+      "label": "浏览器/Electron 应用缓存",
+      "path_contains": [
+        "\\cache\\cache_data\\",
+        "\\code cache\\",
+        "\\gpucache\\",
+        "\\dawncache\\",
+        "\\dawngraphitecache\\",
+        "\\dawnd3dcache\\",
+        "\\grshadercache\\",
+        "\\shadercache\\",
+        "\\service worker\\cachestorage\\",
+        "\\inetcache\\",
+        "\\cache2\\entries\\"
+      ]
+    },
+    {
+      "id": "pkg_manager_cache",
+      "label": "包管理器下载缓存",
+      "path_contains": [
+        "\\appdata\\local\\pip\\cache\\",
+        "\\appdata\\local\\npm-cache\\",
+        "\\appdata\\local\\pnpm-cache\\",
+        "\\appdata\\local\\yarn\\cache\\",
+        "\\appdata\\local\\uv\\cache\\",
+        "\\appdata\\roaming\\npm-cache\\"
+      ]
+    },
+    {
+      "id": "thumb_and_icon_cache",
+      "label": "缩略图与系统缓存碎片",
+      "exact_filenames": [
+        "thumbs.db",
+        ".ds_store"
+      ]
+    },
+    {
+      "id": "temp_extensions_outside_protected",
+      "label": "明确临时/转储文件",
+      "extensions": [
+        ".tmp",
+        ".temp",
+        ".dmp",
+        ".hdmp",
+        ".mdmp",
+        ".etl",
+        ".chk",
+        ".crdownload",
+        ".part"
+      ],
+      "exclude_important_dirs": true
+    }
+  ],
+  "l2_review_rules": [
+    {
+      "id": "dev_build_artifacts",
+      "label": "开发构建与依赖产物（可重新生成）",
+      "dir_names": [
+        "node_modules",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        ".tox",
+        ".gradle",
+        "obj",
+        "bin",
+        "target",
+        "dist",
+        "build",
+        ".next",
+        ".nuxt",
+        ".parcel-cache",
+        ".vite"
+      ],
+      "require_project_context_for_generic_dirs": [
+        "bin",
+        "obj",
+        "target",
+        "dist",
+        "build"
+      ]
+    },
+    {
+      "id": "dev_compiled_files",
+      "label": "编译中间文件",
+      "extensions": [
+        ".pyc",
+        ".pyo",
+        ".obj",
+        ".o",
+        ".pdb",
+        ".ilk",
+        ".ipch",
+        ".pch",
+        ".tlog",
+        ".lastbuildstate"
+      ]
+    },
+    {
+      "id": "downloads_installers",
+      "label": "下载目录安装包/镜像",
+      "path_contains": [
+        "\\downloads\\"
+      ],
+      "extensions": [
+        ".exe",
+        ".msi",
+        ".msix",
+        ".msixbundle",
+        ".iso",
+        ".cab"
+      ]
+    },
+    {
+      "id": "creative_media_cache",
+      "label": "音视频剪辑与创意软件媒体缓存（可重建）",
+      "path_contains": [
+        "\\adobe\\common\\media cache files\\",
+        "\\adobe\\common\\media cache\\",
+        "\\capcut\\user data\\cache\\",
+        "\\jianyingpro\\user data\\cache\\"
+      ]
+    },
+    {
+      "id": "win_prefetch_old",
+      "label": "Windows 预读缓存 (Prefetch，建议仅清理长期未用项)",
+      "path_prefixes": [
+        "c:\\windows\\prefetch"
+      ],
+      "extensions": [
+        ".pf"
+      ]
+    },
+    {
+      "id": "log_and_backup_files",
+      "label": "日志与备份文件",
+      "extensions": [
+        ".log",
+        ".bak",
+        ".old",
+        ".orig"
+      ],
+      "exclude_important_dirs": false
+    }
+  ],
+  "user_whitelist_paths": []
+}

@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "description": "本机常见应用程序 C 盘空间占用画像库（按应用 -> 存储环节精确划分 L0/L1/L2/L3 清理级别，支持定向极速扫描）",
+  "apps": [
+    {
+      "id": "windows_system_cache",
+      "name": "Windows 系统临时与通用缓存",
+      "category": "系统组件",
+      "segments": [
+        {
+          "id": "user_temp",
+          "name": "用户临时目录 (%TEMP%)",
+          "level": "L3",
+          "paths": ["%LOCALAPPDATA%\\Temp"],
+          "description": "各类软件运行与安装遗留的临时文件，过冷却期后可安全清理"
+        },
+        {
+          "id": "win_temp",
+          "name": "Windows 系统临时目录",
+          "level": "L3",
+          "paths": ["%WINDIR%\\Temp"],
+          "description": "系统服务临时文件，可安全清理（正在占用的会自动跳过）"
+        },
+        {
+          "id": "win_wer_crash",
+          "name": "崩溃转储与错误报告 (WER / CrashDumps)",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\CrashDumps",
+            "%LOCALAPPDATA%\\Microsoft\\Windows\\WER",
+            "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportArchive",
+            "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportQueue"
+          ],
+          "description": "程序崩溃后的转储与错误上报副本，可安全清理"
+        },
+        {
+          "id": "win_d3d_thumb_crypt",
+          "name": "D3D 着色器 / 缩略图 / 证书网络缓存",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\D3DSCache",
+            "%USERPROFILE%\\AppData\\LocalLow\\Microsoft\\CryptnetUrlCache"
+          ],
+          "description": "Direct3D 着色器缓存与网络证书缓存，删除后系统自动重建"
+        },
+        {
+          "id": "win_update_download",
+          "name": "Windows 更新下载缓存",
+          "level": "L3",
+          "paths": ["%WINDIR%\\SoftwareDistribution\\Download"],
+          "description": "已下载的系统更新安装包缓存（更深层系统更新建议用官方 cleanmgr）"
+        },
+        {
+          "id": "win_downloads_folder",
+          "name": "用户下载目录安装包",
+          "level": "L2",
+          "paths": ["%USERPROFILE%\\Downloads"],
+          "extensions": [".exe", ".msi", ".msix", ".iso", ".cab"],
+          "description": "下载目录中的旧安装程序与镜像，建议确认已安装后再清理"
+        }
+      ]
+    },
+    {
+      "id": "google_chrome",
+      "name": "Google Chrome 浏览器",
+      "category": "浏览器",
+      "segments": [
+        {
+          "id": "chrome_cache",
+          "name": "网页/JS/GPU/着色器缓存与崩溃日志",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache\\Cache_Data",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\DawnCache",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\DawnGraphiteCache",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\DawnWebGPUCache",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\GrShaderCache",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\ShaderCache",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Crashpad\\reports"
+          ],
+          "description": "浏览器静态资源缓存与崩溃日志，清理不影响书签、密码与登录态"
+        },
+        {
+          "id": "chrome_sw_cache",
+          "name": "Web 应用离线缓存 (Service Worker)",
+          "level": "L2",
+          "paths": [
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Service Worker\\CacheStorage",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Service Worker\\ScriptCache"
+          ],
+          "description": "在线文档/网页应用缓存，清理后首次打开网页需重新加载"
+        },
+        {
+          "id": "chrome_core_data",
+          "name": "书签 / 密码 / 登录配置（核心保护）",
+          "level": "L0",
+          "paths": [
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Bookmarks",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Login Data",
+            "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Web Data"
+          ],
+          "description": "浏览器核心账户与书签数据，永久受 L0 保护"
+        }
+      ]
+    },
+    {
+      "id": "microsoft_edge",
+      "name": "Microsoft Edge 浏览器",
+      "category": "浏览器",
+      "segments": [
+        {
+          "id": "edge_cache",
+          "name": "网页/JS/GPU/着色器缓存与崩溃日志",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache\\Cache_Data",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\DawnCache",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\GrShaderCache",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\ShaderCache",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Crashpad\\reports"
+          ],
+          "description": "Edge 静态缓存与崩溃日志，清理不影响收藏夹与登录密码"
+        },
+        {
+          "id": "edge_sw_cache",
+          "name": "Web 应用离线缓存 (Service Worker)",
+          "level": "L2",
+          "paths": [
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Service Worker\\CacheStorage",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Service Worker\\ScriptCache"
+          ],
+          "description": "网页应用离线存储缓存，可人工确认清理"
+        },
+        {
+          "id": "edge_core_data",
+          "name": "收藏夹 / 密码 / 登录配置（核心保护）",
+          "level": "L0",
+          "paths": [
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Bookmarks",
+            "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Login Data"
+          ],
+          "description": "Edge 核心数据，永久受 L0 保护"
+        }
+      ]
+    },
+    {
+      "id": "mozilla_firefox",
+      "name": "Mozilla Firefox 浏览器",
+      "category": "浏览器",
+      "segments": [
+        {
+          "id": "ff_cache",
+          "name": "浏览器缓存与启动缓存 (cache2)",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2",
+            "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\startupCache",
+            "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\thumbnails"
+          ],
+          "description": "Firefox 网页与缩略图缓存，可安全清理"
+        },
+        {
+          "id": "ff_core",
+          "name": "书签与密码库（核心保护）",
+          "level": "L0",
+          "paths": [
+            "%APPDATA%\\Mozilla\\Firefox\\Profiles\\*\\places.sqlite",
+            "%APPDATA%\\Mozilla\\Firefox\\Profiles\\*\\key4.db",
+            "%APPDATA%\\Mozilla\\Firefox\\Profiles\\*\\logins.json"
+          ],
+          "description": "Firefox 书签历史与加密密码库，永久保护"
+        }
+      ]
+    },
+    {
+      "id": "wechat",
+      "name": "微信 (WeChat)",
+      "category": "即时通讯",
+      "dynamic_resolver": "wechat",
+      "segments": [
+        {
+          "id": "wechat_cache",
+          "name": "小程序/内置浏览器缓存与日志",
+          "level": "L3",
+          "paths": [
+            "%APPDATA%\\Tencent\\WeChat\\All Users\\xweb",
+            "%APPDATA%\\Tencent\\WeChat\\log",
+            "%APPDATA%\\Tencent\\WeChat\\XPlugin\\Plugins\\RadiumWMPF",
+            "%WECHAT_ROOT%\\*\\FileStorage\\Cache",
+            "%WECHAT_ROOT%\\*\\FileStorage\\Sns\\Cache"
+          ],
+          "description": "微信内置浏览器、朋友圈与临时缓存，清理不影响聊天记录与已收文件"
+        },
+        {
+          "id": "wechat_media",
+          "name": "聊天图片/视频与附件缓存（C盘大户）",
+          "level": "L2",
+          "paths": [
+            "%WECHAT_ROOT%\\*\\FileStorage\\Video",
+            "%WECHAT_ROOT%\\*\\FileStorage\\Image",
+            "%WECHAT_ROOT%\\*\\FileStorage\\MsgAttach"
+          ],
+          "description": "聊天中浏览过的图片与视频缓存，常占数 GB~数十 GB，建议人工确认后清理"
+        },
+        {
+          "id": "wechat_files",
+          "name": "接收的文档与个人文件（重要保护）",
+          "level": "L1",
+          "paths": [
+            "%WECHAT_ROOT%\\*\\FileStorage\\File"
+          ],
+          "description": "微信聊天中接收的文档/压缩包，默认受 L1 保护"
+        },
+        {
+          "id": "wechat_msg_db",
+          "name": "聊天记录数据库（核心保护）",
+          "level": "L0",
+          "paths": [
+            "%WECHAT_ROOT%\\*\\Msg"
+          ],
+          "description": "微信聊天记录本地数据库，永久受 L0 保护"
+        }
+      ]
+    },
+    {
+      "id": "tencent_qq",
+      "name": "QQ / QQNT",
+      "category": "即时通讯",
+      "segments": [
+        {
+          "id": "qq_cache",
+          "name": "QQ 临时缓存与日志",
+          "level": "L3",
+          "paths": [
+            "%APPDATA%\\Tencent\\QQ\\Temp",
+            "%APPDATA%\\Tencent\\QQ\\Logs",
+            "%APPDATA%\\Tencent\\QQ\\CrashPad",
+            "%USERPROFILE%\\Documents\\Tencent Files\\*\\nt_qq\\nt_temp",
+            "%USERPROFILE%\\Documents\\Tencent Files\\*\\Image\\Group2"
+          ],
+          "description": "QQ 临时缓存、群聊缓存图与运行日志"
+        },
+        {
+          "id": "qq_media",
+          "name": "QQ 图片与视频缓存",
+          "level": "L2",
+          "paths": [
+            "%USERPROFILE%\\Documents\\Tencent Files\\*\\nt_qq\\nt_data\\Pic",
+            "%USERPROFILE%\\Documents\\Tencent Files\\*\\nt_qq\\nt_data\\Video",
+            "%USERPROFILE%\\Documents\\Tencent Files\\*\\Video"
+          ],
+          "description": "QQ 聊天图片与视频缓存，建议人工确认"
+        },
+        {
+          "id": "qq_filerecv",
+          "name": "QQ 接收文件（重要保护）",
+          "level": "L1",
+          "paths": [
+            "%USERPROFILE%\\Documents\\Tencent Files\\*\\FileRecv"
+          ],
+          "description": "QQ 接收的个人文件，默认保护"
+        },
+        {
+          "id": "qq_db",
+          "name": "QQ 消息数据库（核心保护）",
+          "level": "L0",
+          "paths": [
+            "%USERPROFILE%\\Documents\\Tencent Files\\*\\nt_qq\\nt_db"
+          ],
+          "description": "QQ 聊天记录数据库，永久受 L0 保护"
+        }
+      ]
+    },
+    {
+      "id": "vscode_editors",
+      "name": "VS Code / Cursor / Antigravity 编辑器",
+      "category": "开发工具",
+      "segments": [
+        {
+          "id": "vscode_cache",
+          "name": "编辑器缓存、旧插件安装包与日志",
+          "level": "L3",
+          "paths": [
+            "%APPDATA%\\Code\\Cache",
+            "%APPDATA%\\Code\\CachedData",
+            "%APPDATA%\\Code\\CachedExtensionVSIXs",
+            "%APPDATA%\\Code\\Code Cache",
+            "%APPDATA%\\Code\\GPUCache",
+            "%APPDATA%\\Code\\logs",
+            "%APPDATA%\\Code\\Crashpad\\reports",
+            "%APPDATA%\\Cursor\\Cache",
+            "%APPDATA%\\Cursor\\CachedData",
+            "%APPDATA%\\Cursor\\CachedExtensionVSIXs",
+            "%APPDATA%\\Cursor\\GPUCache",
+            "%APPDATA%\\Cursor\\logs"
+          ],
+          "description": "Electron 渲染缓存、历史 VSIX 安装包与日志，不影响配置与已安装插件"
+        },
+        {
+          "id": "vscode_storage",
+          "name": "工作区状态缓存 (workspaceStorage)",
+          "level": "L2",
+          "paths": [
+            "%APPDATA%\\Code\\User\\workspaceStorage",
+            "%APPDATA%\\Cursor\\User\\workspaceStorage"
+          ],
+          "description": "历史项目索引与工作区缓存，清理后打开项目会重新建索引"
+        },
+        {
+          "id": "vscode_user_cfg",
+          "name": "用户设置与快捷键（核心保护）",
+          "level": "L0",
+          "paths": [
+            "%APPDATA%\\Code\\User\\settings.json",
+            "%APPDATA%\\Code\\User\\keybindings.json",
+            "%APPDATA%\\Code\\User\\snippets",
+            "%APPDATA%\\Cursor\\User\\settings.json"
+          ],
+          "description": "编辑器个人配置，永久受 L0 保护"
+        }
+      ]
+    },
+    {
+      "id": "dev_package_caches",
+      "name": "开发包管理器缓存 (pip / uv / npm / pnpm / Gradle / Cargo)",
+      "category": "开发工具",
+      "segments": [
+        {
+          "id": "python_node_cache",
+          "name": "Python (pip/uv) 与 Node (npm/yarn/pnpm) 下载缓存",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\pip\\cache",
+            "%LOCALAPPDATA%\\uv\\cache",
+            "%LOCALAPPDATA%\\npm-cache",
+            "%APPDATA%\\npm-cache",
+            "%LOCALAPPDATA%\\Yarn\\Cache",
+            "%LOCALAPPDATA%\\pnpm-cache"
+          ],
+          "description": "已下载的 whl/tgz 离线包缓存，常占数 GB，清理不影响已安装环境"
+        },
+        {
+          "id": "jvm_dotnet_rust_cache",
+          "name": "Gradle / NuGet / Cargo / JetBrains 索引缓存",
+          "level": "L2",
+          "paths": [
+            "%USERPROFILE%\\.gradle\\caches",
+            "%USERPROFILE%\\.nuget\\packages",
+            "%USERPROFILE%\\.cargo\\registry\\cache",
+            "%LOCALAPPDATA%\\JetBrains\\*\\caches",
+            "%LOCALAPPDATA%\\JetBrains\\*\\log"
+          ],
+          "description": "构建依赖缓存与 IDE 索引，清理后下次构建会重新下载/索引"
+        }
+      ]
+    },
+    {
+      "id": "gpu_drivers",
+      "name": "NVIDIA / AMD / Intel 显卡驱动与着色器",
+      "category": "硬件驱动",
+      "segments": [
+        {
+          "id": "gpu_shader_caches",
+          "name": "DX/OpenGL 着色器缓存",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+            "%LOCALAPPDATA%\\NVIDIA\\GLCache",
+            "%USERPROFILE%\\AppData\\LocalLow\\NVIDIA\\PerDriverVersion\\DXCache",
+            "%LOCALAPPDATA%\\AMD\\DxCache",
+            "%LOCALAPPDATA%\\AMD\\GLCache",
+            "%LOCALAPPDATA%\\Intel\\ShaderCache"
+          ],
+          "description": "游戏与应用编译的着色器缓存，清理后按需自动重新编译"
+        },
+        {
+          "id": "gpu_driver_installers",
+          "name": "旧显卡驱动解包与下载残留",
+          "level": "L2",
+          "paths": [
+            "C:\\NVIDIA",
+            "C:\\AMD",
+            "%PROGRAMDATA%\\NVIDIA Corporation\\Downloader"
+          ],
+          "description": "历史驱动安装解包文件（常占 1~5 GB），驱动正常运行时可人工确认清理"
+        }
+      ]
+    },
+    {
+      "id": "creative_adobe_jianying",
+      "name": "Adobe 套件 / 剪映 (JianyingPro / CapCut)",
+      "category": "创意与剪辑",
+      "segments": [
+        {
+          "id": "creative_logs_cache",
+          "name": "应用常规缓存与日志",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\JianyingPro\\User Data\\Cache",
+            "%LOCALAPPDATA%\\CapCut\\User Data\\Cache",
+            "%LOCALAPPDATA%\\Adobe\\OOBE\\Logs"
+          ],
+          "description": "剪映与 Adobe 常规界面缓存与日志"
+        },
+        {
+          "id": "adobe_media_cache",
+          "name": "Adobe 媒体缓存与剪映素材缓存（C盘大户）",
+          "level": "L2",
+          "paths": [
+            "%APPDATA%\\Adobe\\Common\\Media Cache Files",
+            "%APPDATA%\\Adobe\\Common\\Media Cache",
+            "%APPDATA%\\Adobe\\Common\\Peak Files",
+            "%LOCALAPPDATA%\\JianyingPro\\User Data\\Projects\\com.lveditor.draft\\*\\Resources\\cache"
+          ],
+          "description": "视频波形/代理/渲染缓存，清理后再次打开工程会自动重建（不影响工程本体）"
+        }
+      ]
+    },
+    {
+      "id": "office_wps_collab",
+      "name": "WPS Office / Microsoft Office / 钉钉 / 飞书 / Discord",
+      "category": "办公与协作",
+      "segments": [
+        {
+          "id": "office_collab_cache",
+          "name": "办公与协作软件运行缓存与日志",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\Kingsoft\\WPS Office\\*\\office6\\addons\\cef\\cache",
+            "%APPDATA%\\Kingsoft\\office6\\log",
+            "%LOCALAPPDATA%\\Microsoft\\Office\\16.0\\OfficeFileCache",
+            "%APPDATA%\\DingTalk\\Cache",
+            "%APPDATA%\\DingTalk\\GPUCache",
+            "%APPDATA%\\LarkShell\\Cache",
+            "%APPDATA%\\LarkShell\\Code Cache",
+            "%APPDATA%\\LarkShell\\GPUCache",
+            "%APPDATA%\\discord\\Cache",
+            "%APPDATA%\\discord\\Code Cache",
+            "%APPDATA%\\discord\\GPUCache"
+          ],
+          "description": "内置浏览器缓存与运行日志，可安全清理"
+        },
+        {
+          "id": "wps_backup_cache",
+          "name": "WPS 本地云文档缓存与自动备份",
+          "level": "L2",
+          "paths": [
+            "%APPDATA%\\Kingsoft\\office6\\backup",
+            "%LOCALAPPDATA%\\Kingsoft\\WPS Cloud Files\\userdata\\qing\\filecache"
+          ],
+          "description": "WPS 自动备份与云文档本地缓存，建议确认无需找回历史版本后再清理"
+        }
+      ]
+    },
+    {
+      "id": "media_netdisk_games",
+      "name": "影音 / 网盘 / 游戏平台 (Steam / 网易云 / QQ音乐 / B站 / 百度网盘)",
+      "category": "影音与游戏",
+      "segments": [
+        {
+          "id": "media_game_cache",
+          "name": "客户端网页缓存与日志",
+          "level": "L3",
+          "paths": [
+            "%LOCALAPPDATA%\\Steam\\htmlcache",
+            "%LOCALAPPDATA%\\EpicGamesLauncher\\Saved\\webcache",
+            "%LOCALAPPDATA%\\EpicGamesLauncher\\Saved\\Logs",
+            "%LOCALAPPDATA%\\Netease\\CloudMusic\\Cache",
+            "%LOCALAPPDATA%\\Netease\\CloudMusic\\webdata\\file",
+            "%APPDATA%\\Tencent\\QQMusic\\Cache",
+            "%APPDATA%\\bilibili\\Cache",
+            "%APPDATA%\\bilibili\\Code Cache",
+            "%APPDATA%\\bilibili\\GPUCache",
+            "%APPDATA%\\BaiduNetdisk\\Cache",
+            "%APPDATA%\\BaiduNetdisk\\GPUCache"
+          ],
+          "description": "客户端内置浏览器缓存、图片与播放缓存，可安全清理"
+        },
+        {
+          "id": "steam_shader_download",
+          "name": "Steam 着色器与下载临时缓存",
+          "level": "L2",
+          "paths": [
+            "C:\\Program Files (x86)\\Steam\\appcache\\httpcache",
+            "C:\\Program Files (x86)\\Steam\\steamapps\\downloading"
+          ],
+          "description": "Steam 下载临时目录与 HTTP 缓存（请确保当前没有正在下载的游戏）"
+        }
+      ]
+    }
+  ]
+}
