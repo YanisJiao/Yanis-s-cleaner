@@ -648,6 +648,13 @@ class TestAppProfilesAndHardening(unittest.TestCase):
         kept_sizes = sorted(it.size_bytes for it in kept)
         self.assertEqual(kept_sizes, [1600, 1700, 1800, 1900, 2000])
 
+    def test_resolve_bundled_file_finds_configs(self) -> None:
+        from cleaner_models import resolve_bundled_file
+
+        self.assertTrue(resolve_bundled_file("cleaner_rules.json").is_file())
+        self.assertTrue(resolve_bundled_file("app_profiles.json").is_file())
+        self.assertTrue(resolve_bundled_file("app_icon.ico").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

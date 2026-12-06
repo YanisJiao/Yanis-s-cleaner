@@ -24,7 +24,16 @@
   - 桌面端内置四阶段顶部步进条、Canvas 进度条与四级空间构成比例条、醒目空间收益 KPI 及彩色实时进程流。
   - 原生协同调用 Windows 自带 `cleanmgr.exe`（`/d`、`/sageset`、`/sagerun`）与系统「存储感知」，系统级底层清理交由微软官方工具完成。
 
-## 快速开始
+## 下载与安装（普通用户推荐，无需安装 Python）
+
+前往 [Releases 页面](https://github.com/SLavKepters/Yanis-s-cleaner/releases) 下载最新版：
+
+- **安装版（推荐）**：下载 `YanisCleaner_Setup_v*.exe`，双击一路下一步即可安装，支持勾选创建桌面快捷方式与系统一键卸载。
+- **便携版**：下载 `YanisCleaner_Portable_v*.zip`，解压后直接双击 `YanisCleaner.exe` 运行。
+
+> 提示：由于安装包尚未购买商业代码签名，首次运行时 Windows SmartScreen 可能会提示「Windows 已保护你的电脑」，点击 **「更多信息」→「仍要运行」** 即可。
+
+## 快速开始（开发者从源码运行）
 
 ### 环境要求
 
@@ -79,7 +88,12 @@ python cleaner_cli.py win-cleanup --drive C:
 
 ```text
 .
-├── .github/workflows/ci.yml   # GitHub Actions Windows 自动测试工作流
+├── .github/workflows/
+│   ├── ci.yml                 # GitHub Actions Windows 自动测试工作流
+│   └── release.yml            # GitHub Actions 自动打包并发布到 Releases
+├── installer/
+│   ├── setup.iss              # Inno Setup 6 Windows 安装程序脚本
+│   └── build_release.ps1      # 本地/CI 一键打包脚本（PyInstaller + Inno Setup）
 ├── app_profiles.json          # 本机主流应用 C 盘占用环节画像库
 ├── cleaner_rules.json         # 四级安全分类外置规则表
 ├── cleaner_models.py          # 核心安全等级与四阶段数据模型
@@ -99,6 +113,19 @@ python cleaner_cli.py win-cleanup --drive C:
 ├── LICENSE                    # MIT 开源协议
 └── README.md                  # 项目说明文档
 ```
+
+## 发布新版本安装包（GitHub Release）
+
+- **方式一（GitHub 网页一键触发，最简单）**：打开仓库的 **Actions** → **Build and Release Windows Installer** → 点击 **Run workflow**，输入版本号（如 `1.0.0`）并运行，等待约 2~3 分钟后自动发布到 Releases 页面。
+- **方式二（命令行打标签自动发版）**：
+  ```powershell
+  git tag v1.0.0
+  git push origin v1.0.0
+  ```
+- **方式三（本机离线打包）**：安装 `pip install pyinstaller` 与 Inno Setup 6 后运行：
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File installer\build_release.ps1 -Version 1.0.0
+  ```
 
 ## 运行测试
 

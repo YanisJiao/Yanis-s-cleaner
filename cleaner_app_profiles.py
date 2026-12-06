@@ -30,9 +30,10 @@ from cleaner_models import (
     LEVEL_FROM_CODE,
     SecurityLevel,
     normalize_win_path,
+    resolve_bundled_file,
 )
 
-DEFAULT_APP_PROFILES_PATH = Path(__file__).resolve().parent / "app_profiles.json"
+DEFAULT_APP_PROFILES_PATH = resolve_bundled_file("app_profiles.json")
 
 # 动态自动发现时的子目录语义规则
 AUTO_L3_SUBDIR_NAMES = frozenset(

@@ -63,6 +63,7 @@ from cleaner_models import (
     format_size,
     get_cleaner_data_dir,
     get_searcher_data_dir,
+    resolve_bundled_file,
 )
 from cleaner_reviewer import FileReviewer
 from cleaner_safety import run_post_recycle_safety_check
@@ -218,7 +219,7 @@ def set_windows_app_id(app_id: str = "Yanis.DiskCleaner.Desktop.1") -> None:
 
 
 def resolve_app_icon_path() -> Path | None:
-    candidate = Path(__file__).resolve().parent / "app_icon.ico"
+    candidate = resolve_bundled_file("app_icon.ico")
     return candidate if candidate.is_file() else None
 
 

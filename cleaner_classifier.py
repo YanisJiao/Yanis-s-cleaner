@@ -29,9 +29,10 @@ from cleaner_models import (
     get_cleaner_data_dir,
     get_searcher_data_dir,
     normalize_win_path,
+    resolve_bundled_file,
 )
 
-DEFAULT_RULES_PATH = Path(__file__).resolve().parent / "cleaner_rules.json"
+DEFAULT_RULES_PATH = resolve_bundled_file("cleaner_rules.json")
 
 
 def get_user_config_path() -> Path:

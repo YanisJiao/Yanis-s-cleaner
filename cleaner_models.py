@@ -14,6 +14,7 @@ from datetime import datetime
 from enum import IntEnum
 import os
 from pathlib import Path
+import sys
 from typing import Any
 
 
@@ -99,6 +100,21 @@ def get_searcher_data_dir() -> Path:
         if base:
             return Path(base) / "QuickFileSearcher"
     return Path.home() / ".quick_file_searcher"
+
+
+def resolve_bundled_file(filename: str) -> Path:
+    """按 打包后 exe 同级目录 -> PyInstaller _MEIPASS -> 源码目录 顺序定位随附资源文件。"""
+    candidates: list[Path] = []
+    if getattr(sys, "frozen", False):
+        candidates.append(Path(sys.executable).resolve().parent / filename)
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            candidates.append(Path(meipass) / filename)
+    candidates.append(Path(__file__).resolve().parent / filename)
+    for p in candidates:
+        if p.is_file():
+            return p
+    return candidates[-1]
 
 
 def now_iso() -> str:
